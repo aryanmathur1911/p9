@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>jQuery Append and Animation</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 30px;
+                background-color: beige;
+            }
+            h1 {
+                color: darkblue;
+                padding: 10px;
+            }
+            h2 {
+                color: darkgreen;
+                padding: 5px;
+            }
+            button {
+                padding: 10px;
+                margin: 10px 0;
+                background-color: steelblue;
+                color: white;
+                border: none;
+                cursor: pointer;
+                border-radius: 5px;
+            }
+            p {
+                font-size: 18px;
+            }
+            button:hover {
+                background-color: darkblue;
+            }
+            #box {
+                width: 150px;
+                height: 100px;
+                background-color: orange;
+                color: white;
+                text-align: center;
+                line-height: 100px;
+                position: relative;
+                font-weight: bold;
+                border-radius: 10px;
+            }
+            #box:hover {
+                background-color: darkorange;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>jQuery Demo</h1>
+        
+        <h2>1. Append Content to Paragraph</h2>
+        <p id="para">Welcome to jQuery programming </p>
+        <button id="appendPara">Append Paragraph</button>
+        <hr>
+        
+        <h2>2. Append Content to List</h2>
+        <ul id="myList">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+        </ul>
+        <button id="appendList">Append List Item</button>
+        <hr>
+        
+        <h2>3. Animate a Div and Change Its Color</h2>
+        <div id="box">Animate Me</div>
+        <br>
+        <button id="animateBtn">Start Animation</button>
+
+        <!-- jQuery & jQuery UI Libraries -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js"></script>
+        
+        <!-- Your JavaScript -->
+        <script>
+            $(document).ready(function() {
+                $("#appendPara").click(function() {
+                    $("#para").append("This is the append paragraph content.");
+                });
+
+                $("#appendList").click(function() {
+                    $("#myList").append("<li>jQuery</li>");
+                });
+
+                $("#animateBtn").click(function() {
+                    $("#box").animate({
+                        left: "250px",
+                        width: "250px",
+                        height: "150px"
+                    }, 2000);
+                    $("#box").animate({
+                        left: "200px",
+                        width: "250px",
+                        height: "150px"
+                    }, 2000);
+                    $("#box").animate({
+                        backgroundColor: "green"
+                    }, 2000);
+                });
+            });
+        </script>
+    </body>
+</html>
